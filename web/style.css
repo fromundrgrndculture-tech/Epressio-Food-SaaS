@@ -1,0 +1,290 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f4f5ef;
+  color: #143b32;
+  font:
+    16px/1.45 system-ui,
+    sans-serif;
+}
+main {
+  max-width: 1260px;
+  margin: auto;
+  padding: 3vw;
+}
+h1,
+h2,
+h3 {
+  letter-spacing: -0.04em;
+  margin: 0.4em 0;
+  line-height: 1.13;
+}
+h1 {
+  font-size: clamp(34px, 4vw, 60px);
+}
+.intro {
+  background: #113b31;
+  color: white;
+  min-height: 82vh;
+  padding: 6%;
+  border-radius: 30px;
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 6%;
+  align-items: center;
+}
+.intro h1 {
+  margin-top: 1.2em;
+}
+.brand {
+  font-size: 20px;
+  letter-spacing: -1px;
+}
+.brand b {
+  display: inline-block;
+  background: #d4fc73;
+  color: #113b31;
+  padding: 3px 10px;
+  border-radius: 12px;
+  transform: rotate(-7deg);
+  margin-right: 6px;
+}
+header,
+.row,
+nav,
+footer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+header,
+.split {
+  justify-content: space-between;
+}
+header {
+  padding-bottom: 18px;
+  border-bottom: 1px solid #d5dad0;
+}
+nav {
+  margin: 22px 0;
+  gap: 5px;
+}
+a {
+  color: inherit;
+  font-weight: 650;
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  border: 1px solid #d8ded8;
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: white;
+  color: inherit;
+  max-width: 100%;
+  min-width: 0;
+}
+button {
+  background: #164838;
+  color: white;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 650;
+  border: 0;
+  min-height: 44px;
+}
+button:hover {
+  filter: brightness(0.92);
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.light {
+  background: #e8ede7;
+  color: #143b32;
+}
+.lime,
+.ready footer button {
+  background: #d4fc73;
+  color: #113b31;
+}
+label {
+  display: grid;
+  gap: 5px;
+  font-size: 14px;
+  font-weight: 550;
+  min-width: 0;
+}
+input,
+textarea,
+select {
+  width: 100%;
+  font-size: 16px;
+}
+input[type='checkbox'] {
+  width: 20px;
+  height: 20px;
+  accent-color: #164838;
+}
+form,
+article,
+.metrics section {
+  padding: 22px;
+  border-radius: 20px;
+  background: white;
+  color: #12382d;
+  box-shadow: 0 2px 6px #163b3009;
+  margin: 14px 0;
+  overflow-wrap: anywhere;
+}
+form {
+  display: grid;
+  gap: 14px;
+  max-width: 620px;
+}
+small {
+  display: block;
+  opacity: 0.76;
+  margin: 4px 0;
+}
+article p {
+  margin: 10px 0;
+}
+aside {
+  background: #fff0c8;
+  padding: 10px;
+  border-radius: 9px;
+  color: #774315;
+}
+footer {
+  margin-top: 16px;
+}
+footer button:first-child {
+  flex: 1;
+}
+.metrics,
+.board,
+.grid,
+.store {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.metrics section {
+  padding: 16px;
+}
+.metrics h2 {
+  margin-bottom: 0;
+}
+.board section {
+  border-radius: 22px;
+  padding: 14px;
+  background: #e6e9e3;
+}
+.board .working {
+  background: #f4e7d3;
+}
+.board .ready {
+  background: #d9ecda;
+}
+.board h3 {
+  margin: 6px;
+}
+.store {
+  grid-template-columns: 1.35fr 1fr;
+}
+.store section {
+  min-width: 0;
+}
+.store .row {
+  justify-content: space-between;
+}
+.store input[type='number'] {
+  width: 78px;
+}
+.store section:last-child form {
+  position: sticky;
+  top: 10px;
+}
+.grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+}
+.grid article {
+  margin-bottom: 0;
+}
+@media (max-width: 850px) {
+  .board,
+  .metrics {
+    gap: 7px;
+  }
+  .board section {
+    padding: 7px;
+  }
+  article,
+  form {
+    padding: 14px;
+  }
+  .intro {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  .intro form {
+    width: 100%;
+  }
+}
+@media (max-width: 700px) {
+  .board,
+  .store {
+    grid-template-columns: 1fr;
+  }
+  .metrics section {
+    font-size: 12px;
+    padding: 10px;
+  }
+  .metrics h2 {
+    font-size: 18px;
+  }
+  nav button {
+    padding: 9px;
+    font-size: 14px;
+  }
+  header {
+    font-size: 14px;
+  }
+  .intro {
+    padding: 18px;
+  }
+  .store section:first-child:has(article) {
+    order: -2;
+  }
+  .store section:last-child form {
+    position: static;
+  }
+  .brand {
+    font-size: 18px;
+  }
+}
+.jump {
+  display: none;
+}
+@media (max-width: 700px) {
+  .jump {
+    display: block;
+    position: sticky;
+    top: 5px;
+    background: #d4fc73;
+    border-radius: 12px;
+    padding: 12px;
+    text-align: center;
+    z-index: 3;
+  }
+  #cart {
+    scroll-margin: 65px;
+  }
+}
